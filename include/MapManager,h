@@ -1,0 +1,23 @@
+#pragma once
+#include <string>
+#include "GameData.h"
+
+namespace MapManager 
+{
+
+// 从 txt 文件读取迷宫，成功返回 true
+bool LoadMapFile(GameData& game, const std::string& path);
+
+// 随机生成 rows × cols 的迷宫，保证起点到终点有通路
+void GenerateRandomMap(GameData& game, int rows, int cols);
+
+// 坐标是否在地图范围内
+bool IsInside(const GameData& game, int x, int y);
+
+// 指定坐标的格子能否行走（越界或墙都不能走）
+bool IsWalkableAt(const GameData& game, int x, int y);
+
+// 查找某种地块，找不到返回 { -1, -1 }
+Pos FindTile(const GameData& game, int tile);
+
+}  
