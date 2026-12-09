@@ -53,7 +53,7 @@ namespace Renderer
 
     static int MapOriginX(const GameData& game) 
     {
-        return (GetScreenWidth() - game.cols * TILE_SIZE) / 2;
+        return (GetScreenWidth() - (game.cols - 1) * TILE_SIZE) / 2;
     }
 
     void InitWindow(const char* title) 
@@ -106,9 +106,9 @@ namespace Renderer
 
     void ApplyMapSize(const GameData& game) 
     {
-        int width = game.cols * TILE_SIZE;
+        int width = (game.cols - 1) * TILE_SIZE;
         if (width < MIN_WIDTH) width = MIN_WIDTH;
-        int height = game.rows * TILE_SIZE + HUD_HEIGHT;
+        int height = (game.rows - 1) * TILE_SIZE + HUD_HEIGHT;
         SetWindowSize(width, height);
     }
 
@@ -142,10 +142,9 @@ namespace Renderer
         int originX = MapOriginX(game);
         int originY = HUD_HEIGHT;
 
-        // 绘制地图
-        for (int y = 0; y < game.rows; ++y) 
+        for (int y = 0; y < game.rows - 1; ++y) 
         {
-            for (int x = 0; x < game.cols; ++x) 
+            for (int x = 0; x < game.cols - 1; ++x) 
             {
                 switch (game.map[y][x]) 
                 {
@@ -205,7 +204,7 @@ namespace Renderer
             const char* warning = "Careful! The next lava step will kill you!";
             int tw = MeasureText(warning, 18);
             int wx = (GetScreenWidth() - tw) / 2;
-            int wy = HUD_HEIGHT + game.rows * TILE_SIZE - 30;
+            int wy = HUD_HEIGHT + (game.rows - 1) * TILE_SIZE - 30;
             DrawRectangle(wx - 6, wy - 4, tw + 12, 26, Color{0, 0, 0, 160});
             DrawText(warning, wx, wy, 18, RED);
         }
